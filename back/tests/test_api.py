@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from back.app import create_app
+from back.app.services.open_meteo import get_forecast
 
 
 class WeatherApiTests(unittest.TestCase):
@@ -46,6 +47,49 @@ class WeatherApiTests(unittest.TestCase):
             response.headers["Access-Control-Allow-Origin"],
             "http://localhost:5500",
         )
+
+    def test_cors_does_not_allow_unconfigured_origins(self):
+        response = self.client.get(
+            "/api/health",
+            headers={"Origin": "https://example.invalid"},
+        )
+        self.assertNotIn("Access-Control-Allow-Origin", response.headers)
+
+    @patch("back.app.services.open_meteo._request_json")
+    def test_forecast_normalizes_hourly_and_daily_data(self, request_json):
+        hours = [f"2026-11-22T{hour:02d}:00" for hour in range(30)]
+        request_json.return_value = {
+            "timezone": "America/Argentina/Buenos_Aires",
+            "current": {
+                "time": hours[2],
+                "temperature_2m": 22,
+                "relative_humidity_2m": 55,
+                "apparent_temperature": 23,
+                "weather_code": 2,
+                "wind_speed_10m": 8,
+            },
+            "hourly": {
+                "time": hours,
+                "temperature_2m": list(range(30)),
+                "relative_humidity_2m": [55] * 30,
+                "precipitation_probability": [0] * 30,
+                "weather_code": [2] * 30,
+            },
+            "daily": {
+                "time": ["2026-11-22", "2026-11-23"],
+                "temperature_2m_max": [27, 28],
+                "temperature_2m_min": [17, 18],
+                "weather_code": [2, 3],
+                "precipitation_probability_max": [10, 20],
+            },
+        }
+
+        forecast = get_forecast(-34.6, -58.4, 12)
+
+        self.assertEqual(len(forecast["hourly"]), 24)
+        self.assertEqual(forecast["hourly"][0]["time"], hours[2])
+        self.assertEqual(forecast["hourly"][0]["temperature"], 2)
+        self.assertEqual(forecast["daily"][0]["high"], 27)
 
 
 if __name__ == "__main__":

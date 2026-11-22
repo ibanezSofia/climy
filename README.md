@@ -14,6 +14,7 @@ Aplicación web para consultar condiciones meteorológicas de distintas ciudades
 ## Arquitectura
 
 El proyecto separa la web estática de la API. El frontend usa HTML5, CSS3 y JavaScript Vanilla con módulos ES; el backend expone una API HTTP en Flask y se ocupa de consultar Open-Meteo.
+Las conexiones HTTPS del backend mantienen la verificación TLS y usan el almacén de certificados del sistema mediante `truststore`.
 
 ```text
 front/

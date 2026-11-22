@@ -1,10 +1,14 @@
 import json
+import ssl
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import truststore
+
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
+SSL_CONTEXT = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 
 
 class ProviderError(Exception):
@@ -17,7 +21,7 @@ def _request_json(url, parameters, timeout):
         headers={"Accept": "application/json", "User-Agent": "Climy/1.0"},
     )
     try:
-        with urlopen(request, timeout=timeout) as response:
+        with urlopen(request, timeout=timeout, context=SSL_CONTEXT) as response:
             return json.load(response)
     except HTTPError as error:
         raise ProviderError("El proveedor del clima respondió con un error.") from error
