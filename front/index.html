@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <meta name="description" content="Consulta el clima actual y el pronóstico por hora de cualquier ciudad.">
+    <title>Clima — el tiempo, claro</title>
+    <link rel="icon" href="assets/icons/weather.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/main.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Clima, inicio">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>clima<span class="brand__period">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Hoy</a>
+        <a class="site-nav__link" id="forecast-nav" href="pages/pronostico.html">Pronóstico</a>
+      </nav>
+      <span class="header-note">El tiempo, claro.</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="search-section" aria-labelledby="search-title">
+        <div class="section-heading">
+          <p class="eyebrow">Tu clima, donde estés</p>
+          <h1 id="search-title">Un día a la vez.</h1>
+          <p class="section-heading__copy">Buscá una ciudad y mirá qué te espera afuera.</p>
+        </div>
+        <form class="search-form" id="city-search">
+          <label class="sr-only" for="city-query">Buscar una ciudad</label>
+          <span class="search-form__icon" aria-hidden="true">⌕</span>
+          <input id="city-query" name="city" type="search" placeholder="Buscar ciudad..." autocomplete="off" minlength="2" required>
+          <button class="button button--primary" type="submit">Buscar</button>
+        </form>
+        <div class="search-results" id="search-results" role="listbox" aria-label="Ciudades encontradas" hidden></div>
+        <p class="status-message" id="search-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="weather-section" id="weather" aria-labelledby="city-name">
+        <div class="weather-toolbar">
+          <p class="eyebrow">Clima actual <span class="eyebrow__dot" aria-hidden="true"></span> <span id="updated-at">Buscando condiciones...</span></p>
+          <a class="text-link" id="forecast-link" href="pages/pronostico.html">Ver pronóstico <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="weather-grid">
+          <article class="card current-card" aria-live="polite">
+            <div class="current-card__top">
+              <div>
+                <p class="eyebrow">Ahora mismo</p>
+                <h2 class="city-title" id="city-name">Cargando ciudad</h2>
+                <p class="muted" id="city-region">Buscando el clima local</p>
+              </div>
+              <span class="weather-symbol" id="current-symbol" aria-hidden="true">—</span>
+            </div>
+            <div class="current-card__reading">
+              <p class="temperature" id="current-temperature">--<span>°</span></p>
+              <div>
+                <p class="current-condition" id="current-condition">Cargando...</p>
+                <p class="muted">Sensación de <span id="feels-like">--°</span></p>
+              </div>
+            </div>
+            <div class="current-card__footer">
+              <span>Un vistazo a las condiciones de hoy.</span>
+              <span class="live-indicator"><span aria-hidden="true"></span> En vivo</span>
+            </div>
+          </article>
+
+          <article class="card details-card" aria-labelledby="details-title">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Las condiciones</p>
+                <h2 class="card-title" id="details-title">Más detalles</h2>
+              </div>
+              <span class="card-heading__icon" aria-hidden="true">↗</span>
+            </div>
+            <dl class="metric-list">
+              <div class="metric">
+                <dt><span class="metric__icon" aria-hidden="true">◌</span> Humedad</dt>
+                <dd id="current-humidity">--<span>%</span></dd>
+              </div>
+              <div class="metric">
+                <dt><span class="metric__icon" aria-hidden="true">≈</span> Viento</dt>
+                <dd id="current-wind">--<span> km/h</span></dd>
+              </div>
+              <div class="metric">
+                <dt><span class="metric__icon" aria-hidden="true">↕</span> Máx. / mín.</dt>
+                <dd id="today-range">--° / --°</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="hourly-title">
+        <div class="card-heading card-heading--chart">
+          <div>
+            <p class="eyebrow">Las próximas horas</p>
+            <h2 class="card-title" id="hourly-title">La temperatura, hora a hora</h2>
+          </div>
+          <span class="chart-unit">°C</span>
+        </div>
+        <p class="chart-description">Una guía simple para planear lo que sigue.</p>
+        <div class="chart-scroll">
+          <svg class="weather-chart" id="hourly-chart" viewBox="0 0 720 240" role="img" aria-label="Gráfico de temperatura por hora"></svg>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Datos meteorológicos de Open-Meteo.</span>
+        <a href="pages/pronostico.html" id="footer-forecast-link">Explorar los próximos 7 días <span aria-hidden="true">→</span></a>
+      </footer>
+    </main>
+
+    <script type="module" src="assets/js/pages/dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  font-synthesis: none;
+  --color-ink: #17243b;
+  --color-muted: #778398;
+  --color-accent: #3276ed;
+  --color-accent-dark: #235bc2;
+  --color-canvas: #f5f7fa;
+  --color-surface: #fff;
+  --color-line: #e8ecf2;
+  --color-sun: #f6bd65;
+  --color-danger: #a83e45;
+  --shadow-card: 0 12px 36px rgb(26 49 82 / 5%);
+  --radius-card: 20px;
+  --content-width: 1120px;
+}

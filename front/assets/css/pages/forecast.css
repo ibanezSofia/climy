@@ -1,0 +1,109 @@
+.forecast-page {
+  padding-top: 38px;
+}
+
+.forecast-intro {
+  margin-bottom: 23px;
+}
+
+.forecast-intro h1 {
+  font-size: clamp(30px, 7vw, 40px);
+}
+
+.forecast-chart-card {
+  margin-top: 5px;
+}
+
+.forecast-list-section {
+  margin-top: 30px;
+}
+
+.section-heading--compact h2 {
+  margin: 7px 0 0;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+
+.forecast-list {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.forecast-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(56px, 0.85fr) minmax(53px, auto);
+  min-height: 68px;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 13px;
+  background: var(--color-surface);
+}
+
+.forecast-day__label {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.forecast-day__description {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.forecast-day__symbol {
+  color: var(--color-sun);
+  font-size: 20px;
+  text-align: center;
+}
+
+.forecast-day__range {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.forecast-day__range span:last-child {
+  color: #8995a5;
+  font-weight: 550;
+}
+
+.forecast-day__rain {
+  color: var(--color-muted);
+  font-size: 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.forecast-day__rain strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--color-accent-dark);
+  font-size: 11px;
+}
+
+@media (min-width: 640px) {
+  .forecast-page {
+    padding-top: 56px;
+  }
+
+  .forecast-day {
+    grid-template-columns: minmax(150px, 1fr) 40px minmax(140px, 1fr) minmax(105px, auto);
+    padding: 12px 18px;
+  }
+
+  .forecast-day__label {
+    font-size: 13px;
+  }
+
+  .forecast-day__description,
+  .forecast-day__rain {
+    font-size: 11px;
+  }
+}

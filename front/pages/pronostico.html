@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fa">
+    <meta name="description" content="Pronóstico de siete días y temperaturas por hora para tu ciudad.">
+    <title>Pronóstico — clima.</title>
+    <link rel="icon" href="../assets/icons/weather.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/css/main.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Clima, inicio">
+        <span class="brand__mark" aria-hidden="true">C</span>
+        <span>clima<span class="brand__period">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="site-nav__link" href="../index.html">Hoy</a>
+        <a class="site-nav__link site-nav__link--active" href="pronostico.html" aria-current="page">Pronóstico</a>
+      </nav>
+      <a class="header-back" href="../index.html">← <span>Inicio</span></a>
+    </header>
+
+    <main class="page-shell forecast-page">
+      <section class="forecast-intro" aria-labelledby="forecast-city">
+        <p class="eyebrow">Un poco más allá</p>
+        <h1 id="forecast-city">Pronóstico</h1>
+        <p class="section-heading__copy" id="forecast-region">Una mirada a los próximos siete días.</p>
+      </section>
+
+      <p class="status-message" id="forecast-status" role="status" aria-live="polite">Cargando pronóstico...</p>
+
+      <section class="card chart-card forecast-chart-card" aria-labelledby="daily-chart-title">
+        <div class="card-heading card-heading--chart">
+          <div>
+            <p class="eyebrow">La semana, de un vistazo</p>
+            <h2 class="card-title" id="daily-chart-title">Máximas y mínimas</h2>
+          </div>
+          <span class="chart-unit">°C</span>
+        </div>
+        <div class="chart-legend" aria-label="Leyenda del gráfico">
+          <span><i class="legend-dot legend-dot--high"></i> Máxima</span>
+          <span><i class="legend-dot legend-dot--low"></i> Mínima</span>
+        </div>
+        <div class="chart-scroll">
+          <svg class="weather-chart weather-chart--daily" id="daily-chart" viewBox="0 0 720 240" role="img" aria-label="Gráfico de temperaturas máximas y mínimas de siete días"></svg>
+        </div>
+      </section>
+
+      <section class="forecast-list-section" aria-labelledby="forecast-list-title">
+        <div class="section-heading section-heading--compact">
+          <p class="eyebrow">Día por día</p>
+          <h2 id="forecast-list-title">Lo que viene</h2>
+        </div>
+        <div class="forecast-list" id="daily-forecast"></div>
+      </section>
+
+      <footer class="page-footer">
+        <span>Datos meteorológicos de Open-Meteo.</span>
+        <a href="../index.html">Volver a las condiciones actuales <span aria-hidden="true">→</span></a>
+      </footer>
+    </main>
+
+    <script type="module" src="../assets/js/pages/forecast.js"></script>
+  </body>
+</html>
