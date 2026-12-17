@@ -1,0 +1,54 @@
+# Seguimiento del proyecto Clima
+
+Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que avances.
+
+## Por hacer
+
+### Alta prioridad
+
+- [ ] **Validar el recorrido completo**
+  - Buscar una ciudad, elegir un resultado, cargar el clima y abrir el pronóstico.
+  - Criterio de cierre: el recorrido funciona desde el navegador y los errores de API se muestran con un mensaje entendible.
+- [ ] **Preparar la configuración de despliegue**
+  - Permitir configurar la URL de API para producción en el frontend.
+  - Definir los orígenes permitidos de CORS y la forma de servir frontend y backend.
+  - Criterio de cierre: la aplicación funciona en un entorno publicado sin depender de `127.0.0.1`.
+- [ ] **Controlar respuestas inválidas del proveedor**
+  - Manejar respuestas incompletas o JSON inválido de Open-Meteo sin producir errores internos.
+  - Criterio de cierre: el backend devuelve un error controlado y el frontend informa que no pudo cargar los datos.
+
+### Calidad de uso
+
+- [ ] **Completar estados de carga y error**
+  - Revisar carga inicial, búsqueda, cambio de ciudad y fallos de conexión.
+  - Criterio de cierre: la pantalla no queda mostrando datos viejos como si fueran de la ciudad nueva.
+- [ ] **Mejorar la selección de resultados con teclado**
+  - Permitir recorrer y seleccionar las ciudades sin usar el mouse.
+  - Criterio de cierre: búsqueda y selección son utilizables con teclado y lector de pantalla.
+- [ ] **Definir el acceso directo al pronóstico**
+  - Resolver el caso de abrir “Pronóstico” sin una ciudad seleccionada.
+  - Criterio de cierre: se muestra una ciudad predeterminada o una indicación clara para elegir una.
+
+### Preparación y documentación
+
+- [ ] **Documentar instalación y publicación**
+  - Agregar `.env.example` con las variables disponibles y sus valores de ejemplo.
+  - Documentar los pasos para configurar y publicar frontend y backend.
+  - Criterio de cierre: otra persona puede configurar el proyecto siguiendo el README.
+
+## En curso
+
+- _Todavía no hay tareas en curso._
+
+## Hecho
+
+- [x] Base de frontend responsive en HTML, CSS y JavaScript.
+- [x] API Flask para búsqueda de ciudades y pronóstico.
+- [x] Integración del backend con Open-Meteo.
+- [x] Pruebas unitarias iniciales para la API.
+- [x] Instrucciones para ejecución local en `README.md`.
+
+## Notas
+
+- El proyecto puede ejecutarse localmente siguiendo el README.
+- Las pruebas existentes usan respuestas simuladas para verificar rutas del backend; no cubren por sí solas el recorrido real entre navegador, backend y Open-Meteo.
