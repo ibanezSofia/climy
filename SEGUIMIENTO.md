@@ -6,9 +6,6 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 
 ### Alta prioridad
 
-- [ ] **Validar el recorrido completo**
-  - Buscar una ciudad, elegir un resultado, cargar el clima y abrir el pronóstico.
-  - Criterio de cierre: el recorrido funciona desde el navegador y los errores de API se muestran con un mensaje entendible.
 - [ ] **Preparar la configuración de despliegue**
   - Permitir configurar la URL de API para producción en el frontend.
   - Definir los orígenes permitidos de CORS y la forma de servir frontend y backend.
@@ -42,6 +39,7 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 
 ## Hecho
 
+- [x] Validar el recorrido completo: búsqueda de ciudad, selección, clima, pronóstico y mensajes de error.
 - [x] Base de frontend responsive en HTML, CSS y JavaScript.
 - [x] API Flask para búsqueda de ciudades y pronóstico.
 - [x] Integración del backend con Open-Meteo.
@@ -52,3 +50,4 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 
 - El proyecto puede ejecutarse localmente siguiendo el README.
 - Las pruebas existentes usan respuestas simuladas para verificar rutas del backend; no cubren por sí solas el recorrido real entre navegador, backend y Open-Meteo.
+- Validación del recorrido ejecutada el 17/12/2026: 8 pruebas unitarias aprobadas, búsqueda real de Rosario, carga de clima real y pronóstico de 7 días aprobados desde el navegador; búsquedas y coordenadas inválidas devuelven mensajes controlados.
