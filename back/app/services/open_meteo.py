@@ -31,10 +31,10 @@ def _request_json(url, parameters, timeout):
         raise ProviderError("El proveedor del clima devolvió una respuesta inválida.") from error
 
 
-def search_locations(name, timeout):
+def _search_locations(name, timeout):
     payload = _request_json(
         GEOCODING_URL,
-        {"name": name, "count": 6, "language": "es", "format": "json"},
+        {"name": name, "count": 100, "language": "es", "format": "json"},
         timeout,
     )
     return [
@@ -47,6 +47,20 @@ def search_locations(name, timeout):
         }
         for place in payload.get("results", [])
     ]
+
+
+def search_locations(name, timeout):
+    results = _search_locations(name, timeout)
+    if results or "," in name:
+        return results
+
+    words = name.split()
+    for split in range(len(words) - 1, 0, -1):
+        candidate = f"{' '.join(words[:split])}, {' '.join(words[split:])}"
+        results = _search_locations(candidate, timeout)
+        if results:
+            return results
+    return []
 
 
 def get_forecast(latitude, longitude, timeout):
