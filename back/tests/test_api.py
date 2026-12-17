@@ -55,6 +55,11 @@ class WeatherApiTests(unittest.TestCase):
         )
         self.assertNotIn("Access-Control-Allow-Origin", response.headers)
 
+    def test_frontend_is_served_by_flask(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Climy", response.data)
+
     @patch("back.app.services.open_meteo._request_json")
     def test_forecast_normalizes_hourly_and_daily_data(self, request_json):
         hours = [f"2026-11-22T{hour:02d}:00" for hour in range(30)]

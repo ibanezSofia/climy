@@ -6,7 +6,7 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 
 ### Alta prioridad
 
-- [ ] **Preparar la configuración de despliegue**
+- [x] **Preparar la configuración de despliegue**
   - Permitir configurar la URL de API para producción en el frontend.
   - Definir los orígenes permitidos de CORS y la forma de servir frontend y backend.
   - Criterio de cierre: la aplicación funciona en un entorno publicado sin depender de `127.0.0.1`.
@@ -40,6 +40,7 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 ## Hecho
 
 - [x] Validar el recorrido completo: búsqueda de ciudad, selección, clima, pronóstico y mensajes de error.
+- [x] Configuración de despliegue: API relativa en producción, CORS configurable y frontend servido por Flask.
 - [x] Base de frontend responsive en HTML, CSS y JavaScript.
 - [x] API Flask para búsqueda de ciudades y pronóstico.
 - [x] Integración del backend con Open-Meteo.

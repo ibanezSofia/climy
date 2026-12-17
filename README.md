@@ -83,7 +83,36 @@ Abrí `http://127.0.0.1:5500`. Se recomienda servir los archivos por HTTP (en lu
 - `FRONTEND_ORIGINS`: lista de orígenes separados por comas; por defecto permite localhost en el puerto `5500`.
 - `UPSTREAM_TIMEOUT_SECONDS`: timeout de las solicitudes a Open-Meteo (12 segundos por defecto).
 - `PORT`: puerto del servidor Flask (5000 por defecto).
-- `window.CLIMY_API_BASE`: puede definirse antes de cargar los módulos para apuntar el frontend a otra URL de API; por defecto usa `http://127.0.0.1:5000/api`.
+- `HOST`: interfaz de red del servidor Flask (`127.0.0.1` por defecto).
+- `window.CLIMY_API_BASE`: puede definirse antes de cargar los módulos para apuntar el frontend a otra URL de API; en localhost usa `http://127.0.0.1:5000/api` y en producción usa `/api`.
+
+## Despliegue
+
+El backend puede publicar también el frontend y servir ambos desde el mismo origen. Para eso, iniciá Flask desde la raíz con una interfaz accesible por el entorno de despliegue:
+
+```powershell
+$env:HOST="0.0.0.0"
+$env:PORT="5000"
+$env:FRONTEND_ORIGINS="https://tu-front.example"
+python back\run.py
+```
+
+La aplicación queda disponible en `/` y la API en `/api`. En el navegador publicado, el frontend usa `/api` automáticamente y no depende de `127.0.0.1`.
+
+Como alternativa, podés publicar `front/` en cualquier hosting estático. Antes de cargar `assets/js/pages/dashboard.js` definí la URL pública del backend:
+
+```html
+<script>
+  window.CLIMY_API_BASE = "https://tu-api.example/api";
+</script>
+```
+
+En ese modo, configurá `FRONTEND_ORIGINS` con el origen exacto del sitio frontend, sin barras finales:
+
+```powershell
+$env:FRONTEND_ORIGINS="https://tu-front.example"
+python back\run.py
+```
 
 Ejecutá las pruebas del backend desde la raíz:
 
