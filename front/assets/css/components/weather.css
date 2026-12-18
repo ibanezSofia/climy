@@ -7,7 +7,23 @@
   line-height: 1.5;
   text-transform: uppercase;
 }
-
+.weather-bg {
+  position: fixed;
+  inset: -25%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 0;
+  transform: rotate(-12deg);
+  opacity: 0.1; /* más suave para fondo claro */
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+.weather-bg__track { display: flex; width: 300vw; animation: weather-scroll 28s linear infinite; }
+.weather-bg__row { display: flex; width: 50%; align-items: center; justify-content: space-around; font-size: clamp(2rem, 4vw, 3.5rem); }
+@keyframes weather-scroll { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+@media (prefers-reduced-motion: reduce) { .weather-bg__track { animation: none; } }
 .section-heading h1,
 .forecast-intro h1 {
   margin: 8px 0 0;
