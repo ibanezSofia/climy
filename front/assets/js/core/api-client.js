@@ -21,9 +21,18 @@ export async function getJson(path, parameters = {}, signal) {
     throw new Error("No pudimos conectar con el servicio del clima. Revisá que el backend esté en marcha.");
   }
 
-  const payload = await response.json();
+  let payload;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error("El servicio devolvió una respuesta inválida. Intentá de nuevo.");
+  }
   if (!response.ok) {
-    throw new Error(payload.error || "No se pudo completar la consulta.");
+    const message =
+      payload && typeof payload === "object" && typeof payload.error === "string"
+        ? payload.error
+        : "No se pudo completar la consulta.";
+    throw new Error(message);
   }
   return payload;
 }

@@ -10,7 +10,7 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
   - Permitir configurar la URL de API para producción en el frontend.
   - Definir los orígenes permitidos de CORS y la forma de servir frontend y backend.
   - Criterio de cierre: la aplicación funciona en un entorno publicado sin depender de `127.0.0.1`.
-- [ ] **Controlar respuestas inválidas del proveedor**
+- [x] **Controlar respuestas inválidas del proveedor**
   - Manejar respuestas incompletas o JSON inválido de Open-Meteo sin producir errores internos.
   - Criterio de cierre: el backend devuelve un error controlado y el frontend informa que no pudo cargar los datos.
 
@@ -41,6 +41,7 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 
 - [x] Validar el recorrido completo: búsqueda de ciudad, selección, clima, pronóstico y mensajes de error.
 - [x] Configuración de despliegue: API relativa en producción, CORS configurable y frontend servido por Flask.
+- [x] Respuestas inválidas del proveedor: validación de JSON y estructuras incompletas, con errores 502 controlados.
 - [x] Base de frontend responsive en HTML, CSS y JavaScript.
 - [x] API Flask para búsqueda de ciudades y pronóstico.
 - [x] Integración del backend con Open-Meteo.
@@ -52,3 +53,4 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 - El proyecto puede ejecutarse localmente siguiendo el README.
 - Las pruebas existentes usan respuestas simuladas para verificar rutas del backend; no cubren por sí solas el recorrido real entre navegador, backend y Open-Meteo.
 - Validación del recorrido ejecutada el 17/12/2026: 8 pruebas unitarias aprobadas, búsqueda real de Rosario, carga de clima real y pronóstico de 7 días aprobados desde el navegador; búsquedas y coordenadas inválidas devuelven mensajes controlados.
+- Validación del proveedor completada el 17/12/2026: 12 pruebas unitarias aprobadas, incluyendo respuestas con secciones faltantes y coordenadas inválidas.

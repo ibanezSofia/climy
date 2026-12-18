@@ -2,7 +2,11 @@ import unittest
 from unittest.mock import patch
 
 from back.app import create_app
-from back.app.services.open_meteo import get_forecast
+from back.app.services.open_meteo import (
+    ProviderError,
+    get_forecast,
+    search_locations,
+)
 
 
 class WeatherApiTests(unittest.TestCase):
@@ -37,6 +41,26 @@ class WeatherApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json, {"daily": []})
         get_forecast.assert_called_once()
+
+    @patch("back.app.routes.weather.get_forecast", side_effect=ProviderError(
+        "El proveedor del clima devolvió datos incompletos de pronóstico."
+    ))
+    def test_weather_returns_controlled_provider_error(self, get_forecast):
+        response = self.client.get("/api/weather?latitude=-34.6&longitude=-58.4")
+        self.assertEqual(response.status_code, 502)
+        self.assertIn("error", response.json)
+
+    @patch("back.app.services.open_meteo._request_json")
+    def test_search_rejects_malformed_provider_results(self, request_json):
+        request_json.return_value = {"results": [{"name": "Sin coordenadas"}]}
+        with self.assertRaises(ProviderError):
+            search_locations("Sin", 12)
+
+    @patch("back.app.services.open_meteo._request_json")
+    def test_forecast_rejects_missing_payload_sections(self, request_json):
+        request_json.return_value = {"timezone": "UTC", "current": {}}
+        with self.assertRaises(ProviderError):
+            get_forecast(-34.6, -58.4, 12)
 
     def test_cors_is_limited_to_configured_frontend_origins(self):
         response = self.client.get(

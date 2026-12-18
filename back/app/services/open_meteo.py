@@ -27,8 +27,35 @@ def _request_json(url, parameters, timeout):
         raise ProviderError("El proveedor del clima respondió con un error.") from error
     except (URLError, TimeoutError) as error:
         raise ProviderError("No pudimos conectar con el proveedor del clima. Intentá de nuevo.") from error
-    except json.JSONDecodeError as error:
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
         raise ProviderError("El proveedor del clima devolvió una respuesta inválida.") from error
+
+
+def _require_mapping(value, description):
+    if not isinstance(value, dict):
+        raise ProviderError(
+            f"El proveedor del clima devolvió datos incompletos de {description}. "
+            "Intentá de nuevo."
+        )
+    return value
+
+
+def _require_list(value, description):
+    if not isinstance(value, list):
+        raise ProviderError(
+            f"El proveedor del clima devolvió datos incompletos de {description}. "
+            "Intentá de nuevo."
+        )
+    return value
+
+
+def _require_keys(mapping, keys, description):
+    missing = [key for key in keys if key not in mapping]
+    if missing:
+        raise ProviderError(
+            f"El proveedor del clima devolvió datos incompletos de {description}. "
+            "Intentá de nuevo."
+        )
 
 
 def _search_locations(name, timeout):
@@ -37,16 +64,38 @@ def _search_locations(name, timeout):
         {"name": name, "count": 100, "language": "es", "format": "json"},
         timeout,
     )
-    return [
-        {
-            "name": place["name"],
-            "country": place.get("country", ""),
-            "admin1": place.get("admin1", ""),
-            "latitude": place["latitude"],
-            "longitude": place["longitude"],
-        }
-        for place in payload.get("results", [])
-    ]
+    payload = _require_mapping(payload, "búsqueda")
+    results = payload.get("results", [])
+    if results is None:
+        results = []
+    results = _require_list(results, "búsqueda")
+
+    normalized = []
+    for place in results:
+        place = _require_mapping(place, "ciudades")
+        _require_keys(place, ("name", "latitude", "longitude"), "ciudades")
+        if not isinstance(place["name"], str) or not place["name"].strip():
+            raise ProviderError(
+                "El proveedor del clima devolvió datos incompletos de ciudades. "
+                "Intentá de nuevo."
+            )
+        if not isinstance(place["latitude"], (int, float)) or not isinstance(
+            place["longitude"], (int, float)
+        ):
+            raise ProviderError(
+                "El proveedor del clima devolvió coordenadas inválidas. "
+                "Intentá de nuevo."
+            )
+        normalized.append(
+            {
+                "name": place["name"],
+                "country": place.get("country", ""),
+                "admin1": place.get("admin1", ""),
+                "latitude": place["latitude"],
+                "longitude": place["longitude"],
+            }
+        )
+    return normalized
 
 
 def search_locations(name, timeout):
@@ -87,10 +136,75 @@ def get_forecast(latitude, longitude, timeout):
         timeout,
     )
 
-    current = payload["current"]
-    hourly = payload["hourly"]
-    daily = payload["daily"]
-    hourly_times = hourly["time"]
+    payload = _require_mapping(payload, "pronóstico")
+    _require_keys(payload, ("timezone", "current", "hourly", "daily"), "pronóstico")
+    current = _require_mapping(payload["current"], "clima actual")
+    hourly = _require_mapping(payload["hourly"], "pronóstico por hora")
+    daily = _require_mapping(payload["daily"], "pronóstico diario")
+
+    _require_keys(
+        current,
+        (
+            "time",
+            "temperature_2m",
+            "relative_humidity_2m",
+            "apparent_temperature",
+            "weather_code",
+            "wind_speed_10m",
+        ),
+        "clima actual",
+    )
+    _require_keys(
+        hourly,
+        (
+            "time",
+            "temperature_2m",
+            "relative_humidity_2m",
+            "precipitation_probability",
+            "weather_code",
+        ),
+        "pronóstico por hora",
+    )
+    _require_keys(
+        daily,
+        (
+            "time",
+            "temperature_2m_max",
+            "temperature_2m_min",
+            "weather_code",
+            "precipitation_probability_max",
+        ),
+        "pronóstico diario",
+    )
+
+    hourly_times = _require_list(hourly["time"], "pronóstico por hora")
+    daily_times = _require_list(daily["time"], "pronóstico diario")
+    hourly_fields = (
+        "temperature_2m",
+        "relative_humidity_2m",
+        "precipitation_probability",
+        "weather_code",
+    )
+    daily_fields = (
+        "temperature_2m_max",
+        "temperature_2m_min",
+        "weather_code",
+        "precipitation_probability_max",
+    )
+    for field in hourly_fields:
+        values = _require_list(hourly[field], "pronóstico por hora")
+        if len(values) != len(hourly_times):
+            raise ProviderError(
+                "El proveedor del clima devolvió datos incompletos de pronóstico por hora. "
+                "Intentá de nuevo."
+            )
+    for field in daily_fields:
+        values = _require_list(daily[field], "pronóstico diario")
+        if len(values) != len(daily_times):
+            raise ProviderError(
+                "El proveedor del clima devolvió datos incompletos de pronóstico diario. "
+                "Intentá de nuevo."
+            )
     start = next(
         (index for index, value in enumerate(hourly_times) if value >= current["time"]),
         0,
