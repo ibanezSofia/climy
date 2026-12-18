@@ -4,6 +4,7 @@ import { renderDailyChart } from "../utils/charts.js";
 
 const status = document.querySelector("#forecast-status");
 const list = document.querySelector("#daily-forecast");
+const DEFAULT_CITY_QUERY = "Buenos Aires";
 
 function setError(message) {
   status.textContent = message;
@@ -91,10 +92,19 @@ function renderForecast(days) {
 async function initialize() {
   clearForecast();
   const query = new URLSearchParams(window.location.search);
+  let usedDefaultCity = false;
   let city = readCoordinates();
   if (!city) {
-    const response = await searchCities(query.get("name") || "Buenos Aires");
+    const requestedName = query.get("name")?.trim();
+    const requestedCity = requestedName || DEFAULT_CITY_QUERY;
+    usedDefaultCity = !requestedName;
+    const response = await searchCities(requestedCity);
     city = response.results[0];
+  }
+  if (!city && query.get("name") && query.get("name").trim() !== DEFAULT_CITY_QUERY) {
+    const defaultResponse = await searchCities(DEFAULT_CITY_QUERY);
+    city = defaultResponse.results[0];
+    usedDefaultCity = Boolean(city);
   }
   if (!city) {
     throw new Error("No encontramos esa ciudad. Volvé al inicio y probá con otra búsqueda.");
@@ -104,7 +114,9 @@ async function initialize() {
   document.querySelector("#forecast-region").textContent = "Máximas, mínimas y chances de lluvia para los próximos siete días.";
   const weather = await getWeather(city.latitude, city.longitude);
   renderForecast(weather.daily);
-  status.textContent = "";
+  status.textContent = usedDefaultCity
+    ? `Se mostró ${city.name} como ciudad predeterminada.`
+    : "";
   document.querySelector(".forecast-page").setAttribute("aria-busy", "false");
 }
 

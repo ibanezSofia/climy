@@ -17,6 +17,8 @@ const forecastLinks = [
 ];
 let weatherRequest;
 let searchRequest;
+let activeResultIndex = -1;
+let searchMatches = [];
 
 function setStatus(element, message, isError = false) {
   element.textContent = message;
@@ -83,6 +85,10 @@ function showWeatherError(city) {
 
 function showSearchResults(cities) {
   results.replaceChildren();
+  searchMatches = cities;
+  activeResultIndex = -1;
+  input.removeAttribute("aria-activedescendant");
+  input.setAttribute("aria-expanded", "false");
   if (cities.length === 0) {
     setStatus(searchStatus, "No encontramos ciudades con ese nombre. Probá con otra búsqueda.");
     results.hidden = true;
@@ -96,23 +102,51 @@ function showSearchResults(cities) {
     button.type = "button";
     button.className = "search-result";
     button.setAttribute("role", "option");
+    button.id = `search-result-${results.children.length}`;
+    button.setAttribute("aria-selected", "false");
+    button.tabIndex = -1;
     name.className = "search-result__name";
     name.textContent = city.name;
     region.className = "search-result__region";
     region.textContent = cityLabel(city);
     button.append(name, region);
     button.addEventListener("click", () => loadCity(city));
+    button.addEventListener("mouseenter", () => setActiveResult(results.children.length));
     results.append(button);
   }
   results.hidden = false;
+  input.setAttribute("aria-expanded", "true");
   setStatus(searchStatus, `${cities.length} ${cities.length === 1 ? "ciudad encontrada" : "ciudades encontradas"}.`);
+}
+
+function setActiveResult(index) {
+  const options = Array.from(results.querySelectorAll(".search-result"));
+  if (options.length === 0) return;
+
+  activeResultIndex = (index + options.length) % options.length;
+  options.forEach((option, optionIndex) => {
+    const isActive = optionIndex === activeResultIndex;
+    option.classList.toggle("search-result--active", isActive);
+    option.setAttribute("aria-selected", String(isActive));
+  });
+
+  const activeOption = options[activeResultIndex];
+  input.setAttribute("aria-activedescendant", activeOption.id);
+  activeOption.scrollIntoView({ block: "nearest" });
+}
+
+function closeSearchResults() {
+  results.hidden = true;
+  activeResultIndex = -1;
+  input.setAttribute("aria-expanded", "false");
+  input.removeAttribute("aria-activedescendant");
 }
 
 async function loadCity(city) {
   weatherRequest?.abort();
   weatherRequest = new AbortController();
   const request = weatherRequest;
-  results.hidden = true;
+  closeSearchResults();
   setStatus(searchStatus, `Buscando el clima de ${city.name}...`);
   clearWeatherDisplay(city);
   document.querySelector("#weather").setAttribute("aria-busy", "true");
@@ -151,13 +185,17 @@ async function loadCity(city) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const query = input.value.trim();
+  if (activeResultIndex >= 0 && !results.hidden) {
+    loadCity(searchMatches[activeResultIndex]);
+    return;
+  }
   if (query.length < 2) {
     setStatus(searchStatus, "Escribí al menos dos caracteres para buscar.", true);
     return;
   }
   searchRequest?.abort();
   searchRequest = new AbortController();
-  results.hidden = true;
+  closeSearchResults();
   setStatus(searchStatus, "Buscando ciudades...");
   try {
     const response = await searchCities(query, searchRequest.signal);
@@ -169,9 +207,39 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+input.addEventListener("keydown", (event) => {
+  const optionCount = results.querySelectorAll(".search-result").length;
+  if (results.hidden || optionCount === 0) {
+    if (event.key === "Escape") {
+      closeSearchResults();
+    }
+    return;
+  }
+
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    setActiveResult(activeResultIndex + 1);
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    setActiveResult(activeResultIndex < 0 ? optionCount - 1 : activeResultIndex - 1);
+  } else if (event.key === "Enter" && activeResultIndex >= 0) {
+    event.preventDefault();
+    loadCity(searchMatches[activeResultIndex]);
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closeSearchResults();
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    setActiveResult(0);
+  } else if (event.key === "End") {
+    event.preventDefault();
+    setActiveResult(optionCount - 1);
+  }
+});
+
 document.addEventListener("click", (event) => {
   if (!form.contains(event.target) && !results.contains(event.target)) {
-    results.hidden = true;
+    closeSearchResults();
   }
 });
 

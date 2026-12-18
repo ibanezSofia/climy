@@ -108,8 +108,14 @@
   text-align: left;
 }
 
-.search-result:hover {
+.search-result:hover,
+.search-result--active {
   background: #f3f6fb;
+}
+
+.search-result--active {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
 }
 
 .search-result__name {

@@ -32,7 +32,7 @@
         <form class="search-form" id="city-search">
           <label class="sr-only" for="city-query">Buscar una ciudad</label>
           <span class="search-form__icon" aria-hidden="true">⌕</span>
-          <input id="city-query" name="city" type="search" placeholder="Buscar ciudad..." autocomplete="off" minlength="2" required>
+          <input id="city-query" name="city" type="search" role="combobox" placeholder="Buscar ciudad..." autocomplete="off" minlength="2" required aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
           <button class="button button--primary" type="submit">Buscar</button>
         </form>
         <div class="search-results" id="search-results" role="listbox" aria-label="Ciudades encontradas" hidden></div>
