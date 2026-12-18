@@ -1,4 +1,4 @@
-# Clima
+# Climy
 
 Aplicaci?n web para consultar condiciones meteorol?gicas de distintas ciudades, comparar temperaturas y explorar el pron?stico por hora y para los pr?ximos siete d?as.
 
