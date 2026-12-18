@@ -41,6 +41,46 @@ function setValue(element, value, suffix) {
   element.replaceChildren(document.createTextNode(String(value)), unit);
 }
 
+function clearWeatherDisplay(city) {
+  document.querySelector("#city-name").textContent = city.name;
+  document.querySelector("#city-region").textContent = cityLabel(city);
+  document.querySelector("#current-symbol").textContent = "—";
+  document.querySelector("#current-temperature").replaceChildren(
+    document.createTextNode("--"),
+    Object.assign(document.createElement("span"), { textContent: "°" }),
+  );
+  document.querySelector("#current-condition").textContent = "Cargando...";
+  document.querySelector("#feels-like").textContent = "--°";
+  document.querySelector("#current-humidity").replaceChildren(
+    document.createTextNode("--"),
+    Object.assign(document.createElement("span"), { textContent: "%" }),
+  );
+  document.querySelector("#current-wind").replaceChildren(
+    document.createTextNode("--"),
+    Object.assign(document.createElement("span"), { textContent: " km/h" }),
+  );
+  document.querySelector("#today-range").textContent = "--° / --°";
+  document.querySelector("#updated-at").textContent = "Actualizando...";
+  document.querySelector("#hourly-chart").replaceChildren();
+  forecastLinks.forEach((link) => {
+    link.removeAttribute("href");
+  });
+}
+
+function showWeatherError(city) {
+  document.querySelector("#city-name").textContent = city.name;
+  document.querySelector("#city-region").textContent = cityLabel(city);
+  document.querySelector("#current-symbol").textContent = "—";
+  document.querySelector("#current-condition").textContent = "No disponible";
+  document.querySelector("#feels-like").textContent = "--°";
+  document.querySelector("#today-range").textContent = "--° / --°";
+  document.querySelector("#updated-at").textContent = "No se pudo actualizar.";
+  document.querySelector("#hourly-chart").replaceChildren();
+  forecastLinks.forEach((link) => {
+    link.removeAttribute("href");
+  });
+}
+
 function showSearchResults(cities) {
   results.replaceChildren();
   if (cities.length === 0) {
@@ -74,9 +114,8 @@ async function loadCity(city) {
   const request = weatherRequest;
   results.hidden = true;
   setStatus(searchStatus, `Buscando el clima de ${city.name}...`);
-  document.querySelector("#city-name").textContent = city.name;
-  document.querySelector("#city-region").textContent = cityLabel(city);
-  document.querySelector("#updated-at").textContent = "Actualizando...";
+  clearWeatherDisplay(city);
+  document.querySelector("#weather").setAttribute("aria-busy", "true");
 
   try {
     const weather = await getWeather(city.latitude, city.longitude, request.signal);
@@ -100,7 +139,11 @@ async function loadCity(city) {
   } catch (error) {
     if (error.name !== "AbortError") {
       setStatus(searchStatus, error.message, true);
-      document.querySelector("#updated-at").textContent = "No se pudo actualizar.";
+      showWeatherError(city);
+    }
+  } finally {
+    if (!request.signal.aborted) {
+      document.querySelector("#weather").setAttribute("aria-busy", "false");
     }
   }
 }

@@ -10,6 +10,14 @@ function setError(message) {
   status.classList.add("status-message--error");
 }
 
+function clearForecast() {
+  list.replaceChildren();
+  document.querySelector("#daily-chart").replaceChildren();
+  document.querySelector(".forecast-page").setAttribute("aria-busy", "true");
+  status.classList.remove("status-message--error");
+  status.textContent = "Cargando pronóstico...";
+}
+
 function readCoordinates() {
   const query = new URLSearchParams(window.location.search);
   const latitude = Number(query.get("latitude"));
@@ -81,6 +89,7 @@ function renderForecast(days) {
 }
 
 async function initialize() {
+  clearForecast();
   const query = new URLSearchParams(window.location.search);
   let city = readCoordinates();
   if (!city) {
@@ -96,8 +105,12 @@ async function initialize() {
   const weather = await getWeather(city.latitude, city.longitude);
   renderForecast(weather.daily);
   status.textContent = "";
+  document.querySelector(".forecast-page").setAttribute("aria-busy", "false");
 }
 
 initialize().catch((error) => {
+  list.replaceChildren();
+  document.querySelector("#daily-chart").replaceChildren();
+  document.querySelector(".forecast-page").setAttribute("aria-busy", "false");
   setError(error.message);
 });

@@ -16,7 +16,7 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 
 ### Calidad de uso
 
-- [ ] **Completar estados de carga y error**
+- [x] **Completar estados de carga y error**
   - Revisar carga inicial, búsqueda, cambio de ciudad y fallos de conexión.
   - Criterio de cierre: la pantalla no queda mostrando datos viejos como si fueran de la ciudad nueva.
 - [ ] **Mejorar la selección de resultados con teclado**
@@ -42,6 +42,7 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 - [x] Validar el recorrido completo: búsqueda de ciudad, selección, clima, pronóstico y mensajes de error.
 - [x] Configuración de despliegue: API relativa en producción, CORS configurable y frontend servido por Flask.
 - [x] Respuestas inválidas del proveedor: validación de JSON y estructuras incompletas, con errores 502 controlados.
+- [x] Estados de carga y error: limpieza de datos anteriores y mensajes claros durante búsquedas y pronósticos.
 - [x] Base de frontend responsive en HTML, CSS y JavaScript.
 - [x] API Flask para búsqueda de ciudades y pronóstico.
 - [x] Integración del backend con Open-Meteo.
@@ -53,4 +54,5 @@ Tablero de tareas del proyecto. Mové cada tarjeta entre columnas a medida que a
 - El proyecto puede ejecutarse localmente siguiendo el README.
 - Las pruebas existentes usan respuestas simuladas para verificar rutas del backend; no cubren por sí solas el recorrido real entre navegador, backend y Open-Meteo.
 - Validación del recorrido ejecutada el 17/12/2026: 8 pruebas unitarias aprobadas, búsqueda real de Rosario, carga de clima real y pronóstico de 7 días aprobados desde el navegador; búsquedas y coordenadas inválidas devuelven mensajes controlados.
+- Estados de carga y error validados el 18/12/2026: cambio entre Córdoba y Rosario sin datos anteriores visibles y pronóstico de Rosario cargado correctamente.
 - Validación del proveedor completada el 17/12/2026: 12 pruebas unitarias aprobadas, incluyendo respuestas con secciones faltantes y coordenadas inválidas.
