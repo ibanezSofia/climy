@@ -1,6 +1,7 @@
 import { getWeather, searchCities } from "../services/weather-service.js";
 import { describeWeather, formatDay, formatTemperature } from "../utils/format.js";
 import { renderDailyChart } from "../utils/charts.js";
+import { setupHomeLocation } from "./location-home.js";
 
 const status = document.querySelector("#forecast-status");
 const list = document.querySelector("#daily-forecast");
@@ -126,3 +127,14 @@ initialize().catch((error) => {
   document.querySelector(".forecast-page").setAttribute("aria-busy", "false");
   setError(error.message);
 });
+
+const homeLocationButton = document.querySelector("#home-location");
+if (homeLocationButton) {
+  setupHomeLocation(homeLocationButton, (city) => {
+    const url = new URL("pronostico.html", window.location.href);
+    url.searchParams.set("name", city.name);
+    url.searchParams.set("latitude", city.latitude);
+    url.searchParams.set("longitude", city.longitude);
+    window.location.href = url.href;
+  });
+}

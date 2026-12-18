@@ -71,6 +71,44 @@ body {
   font-size: 12px;
 }
 
+.header-location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  color: var(--color-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.header-location svg {
+  width: 28px;
+  height: 28px;
+  color: var(--color-accent);
+}
+
+.header-location:hover,
+.header-location:focus-visible {
+  color: var(--color-accent-dark);
+  background: #edf4ff;
+  outline: none;
+}
+
+.header-location:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.header-location span {
+  display: none;
+}
+
 .header-back {
   color: var(--color-muted);
   font-size: 14px;
@@ -109,8 +147,8 @@ body {
     padding: 0 max(28px, calc((100% - var(--content-width)) / 2));
   }
 
-  .header-note {
-    display: block;
+  .header-location span {
+    display: inline;
   }
 
   .header-back span {

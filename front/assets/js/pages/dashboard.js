@@ -5,6 +5,7 @@ import {
   formatTemperature,
 } from "../utils/format.js";
 import { renderTemperatureChart } from "../utils/charts.js";
+import { setupHomeLocation } from "./location-home.js";
 
 const form = document.querySelector("#city-search");
 const input = document.querySelector("#city-query");
@@ -19,6 +20,8 @@ let weatherRequest;
 let searchRequest;
 let activeResultIndex = -1;
 let searchMatches = [];
+
+const homeLocationButton = document.querySelector("#home-location");
 
 function setStatus(element, message, isError = false) {
   element.textContent = message;
@@ -256,6 +259,10 @@ async function loadDefaultCity() {
     document.querySelector("#city-name").textContent = "Buscá una ciudad";
     document.querySelector("#city-region").textContent = "El clima aparecerá acá.";
   }
+}
+
+if (homeLocationButton) {
+  setupHomeLocation(homeLocationButton, loadCity);
 }
 
 loadDefaultCity();
